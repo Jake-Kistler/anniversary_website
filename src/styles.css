@@ -80,6 +80,25 @@ img.photo {
 
 .hero {
     position: relative;
+    overflow: hidden;
+}
+
+.hero-bg {
+    position: absoulte;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    filter: brightness(0.5);
+    z-index: 0;
+}
+
+.hero .container {
+    position: relative;
+    z-index: 1;
 }
 
 .hero .headline {
