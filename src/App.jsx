@@ -1,35 +1,29 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import PinnedHero from './components/PinnedHero.jsx'
+import RevealSection from './components/RevealSection.jsx'
 
-function App() {
-  const [count, setCount] = useState(0)
+export default function App() {
+  const memories = [
+    { title: "The Day We Met", text: "Everything felt brighter after you smiled at me.", image: "first_meet.jpg" },
+    { title: "First Trip", text: "We got lost twice and laughed the whole way.", image: "first_trip.jpg" },
+    { title: "Our Song", text: "Late-night drives and that chorus on repeat.", image: "our_song.jpg" }
+  ]
 
   return (
     <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
+      <PinnedHero />
+      {memories.map((m, i) =>
+        <RevealSection key={i} {...m} flipped={(i % 2) === 1} />
+      )}
+      <section className="section">
+        <div className="container">
+          <div className="card" style={{ textAlign: 'center' }}>
+            <h2>Here’s to many more 🥂</h2>
+            <p className="muted" style={{ marginTop: 8 }}>
+              Built with React + GSAP by someone who is very in love.
+            </p>
+          </div>
+        </div>
+      </section>
     </>
   )
 }
-
-export default App

@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Pictures and videos
+src/assets/images
+src/assets/videos
